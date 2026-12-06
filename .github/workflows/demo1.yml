@@ -1,8 +1,12 @@
-name: hello-world
+name: SumanCloeh
 on: push
+
 jobs:
-  my-job:
+  job_identifier:
     runs-on: ubuntu-latest
     steps:
-      - name: my-step
-        run: echo "Hello World"
+      - name: read from github
+        uses: actions/checkout@v4
+
+      - name: printout
+        run: echo Hello World
