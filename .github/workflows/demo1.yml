@@ -1,5 +1,7 @@
 name: SumanCloeh
-on: push
+on: 
+    push:
+    workflow_dispatch:
 
 jobs:
   job_identifier:
