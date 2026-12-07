@@ -13,8 +13,9 @@ jobs:
         env:
           ROLE: ServiceNow Developer
           DEMO_API_KEY: ${{ secrets.DEMO_API_KEY }}
-        run: echo Employee $EMPLOYEE_NAME works as a $ROLE at $COMPANY_NAME.
-             if[ -n "$DEMO_API_KEY" ]; then
+        run: |
+          echo Employee $EMPLOYEE_NAME works as a $ROLE at $COMPANY_NAME.
+             if [ -n "$DEMO_API_KEY" ]; then
                echo "DEMO_API_KEY is set."
              else
                echo "DEMO_API_KEY is not set."
