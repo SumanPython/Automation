@@ -1,14 +1,26 @@
-name: SumanCloeh
-on: 
-    push:
-    workflow_dispatch:
-
+name: EmployeeInformation
+on:
+  pull_request:
+env:
+  COMPANY_NAME: Cloud Base Solutions
 jobs:
-  job_identifier:
+  employee_details:
     runs-on: ubuntu-latest
+    env:
+      EMPLOYEE_NAME: Suman
     steps:
-      - name: read from github
-        uses: actions/checkout@v4
+      - name: step name
+        env:
+          ROLE: ServiceNow Developer
+          DEMO_API_KEY: ${{ secrets.DEMO_API_KEY }}
+        run: echo Employee $EMPLOYEE_NAME works as a $ROLE at $COMPANY_NAME.
+             if[ -n "$DEMO_API_KEY" ]; then
+               echo "DEMO_API_KEY is set."
+             else
+               echo "DEMO_API_KEY is not set."
+             fi
 
-      - name: printout
-        run: echo Hello World
+
+
+
+
